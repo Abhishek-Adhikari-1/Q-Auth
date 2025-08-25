@@ -12,14 +12,12 @@ import {
   UserCircleIcon,
   DocumentTextIcon,
 } from "@heroicons/react/24/outline";
-import {
-  FunnelIcon,
-} from "@heroicons/react/20/solid";
+import { FunnelIcon } from "@heroicons/react/20/solid";
 
 const Dash = lazy(() => import("../../app/dashboard/page"));
 const Profile = lazy(() => import("../../app/profile/page"));
 const Users = lazy(() => import("../../app/users/page"));
-const Posts = lazy(() => import("../../app/create-post/page"));
+const Posts = lazy(() => import("../../app/posts/page"));
 
 const subCategories = [
   {

@@ -30,7 +30,7 @@ export default function AdminLayout() {
             {environmentVariable.app.name}
           </h1>
         </header>
-        <main className="flex-1 overflow-y-auto p-6 bg-slate-100">
+        <main className="flex-1 overflow-y-auto bg-slate-100">
           <Suspense fallback={<LoadingSpinner />}>
             <Outlet />
           </Suspense>

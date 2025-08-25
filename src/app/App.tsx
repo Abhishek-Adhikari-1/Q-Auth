@@ -5,7 +5,7 @@ import { lazy } from "react";
 const DashboardPage = lazy(() => import("./dashboard/page"));
 const ProfilePage = lazy(() => import("./profile/page"));
 const UsersPage = lazy(() => import("./users/page"));
-const CreatePostPage = lazy(() => import("./create-post/page"));
+const PostPage = lazy(() => import("./posts/page"));
 
 export default function App() {
   console.log("App");
@@ -17,7 +17,7 @@ export default function App() {
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/users" element={<UsersPage />} />
-          <Route path="/posts" element={<CreatePostPage />} />
+          <Route path="/posts" element={<PostPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
