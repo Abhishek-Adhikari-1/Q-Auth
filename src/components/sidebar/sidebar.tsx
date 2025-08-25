@@ -14,6 +14,7 @@ import {
 } from "@heroicons/react/24/outline";
 import { useState } from "react";
 import { environmentVariable } from "../../utils/app/appConfig";
+import ThemeToggle from "../../hooks/theme/theme-toggle";
 
 const navItems = [
   { name: "Dashboard", path: "/dashboard", icon: ChartPieIcon },
@@ -27,8 +28,8 @@ export default function Sidebar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const SidebarContent = (
-    <nav className="p-2 flex-1 overflow-y-auto">
-      <ul className="space-y-1">
+    <nav className="p-2 flex flex-1 flex-col overflow-y-auto">
+      <ul className="space-y-1 flex-1">
         {navItems.map((item) => (
           <li key={item.name}>
             <NavLink
@@ -53,6 +54,9 @@ export default function Sidebar() {
           </li>
         ))}
       </ul>
+      <div className="mt-6 pt-2 border-t border-slate-200">
+        <ThemeToggle />
+      </div>
     </nav>
   );
 
