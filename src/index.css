@@ -3,6 +3,44 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-primary: #ff0000;
-  --color-secondary: #00ff00;
+  --color-background: hsl(0, 0%, 100%);
+  --color-surface: hsl(0, 0%, 98%);
+  --color-border-200: hsl(214, 32%, 91%);
+  --color-border-300: hsl(212, 28%, 85%);
+  --color-text: hsl(210, 10%, 20%);
+  --color-muted: hsl(243, 10%, 45%);
+  --color-accent: hsl(243, 85%, 60%);
+}
+
+:root:where(.dark, .dark *) {
+  /* --color-background: hsl(240, 43%, 12%); 
+    --color-surface: hsl(240, 41%, 7%); */
+  --color-background: hsl(243, 15%, 10%);
+  --color-surface: hsl(243, 15%, 13%);
+  --color-border-200: hsl(243, 15%, 20%);
+  --color-border-300: hsl(243, 15%, 22%);
+  --color-text: hsl(220, 20%, 85%);
+  --color-muted: hsl(220, 10%, 60%);
+  --color-accent: hsl(243, 100%, 72%);
+}
+
+@layer base {
+  * {
+    transition-property: color, background-color, border-color, fill, stroke, box-shadow;
+    transition-duration: 175ms;
+    transition-timing-function: ease-in-out;
+    /* color: var(--color-text); */
+    /* color: #1c2431 ; */
+  }
+  *.late-transition, *.late-transition * {
+    transition-property: color, background-color, border-color, fill, stroke, box-shadow;
+    transition-duration: 275ms;
+    /* color: #1c2431 ; */
+  }
+}
+
+@layer components {
+  .aria-keyboard-focus {
+    @apply focus-visible:outline-none focus:ring-0 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-[var(--color-background)];
+  }
 }

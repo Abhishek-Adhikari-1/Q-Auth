@@ -52,7 +52,7 @@ export const PostCard = ({
   platforms: Platform[];
 }) => {
   return (
-    <div className="p-6 border-b border-slate-200  rounded-lg bg-white">
+    <div className="p-6 border-b border-border-200  rounded-lg bg-background">
       <div className="flex items-start justify-between">
         <div className="flex-1">
           <div className="flex items-center space-x-3 mb-2">
@@ -118,10 +118,16 @@ export const PostCard = ({
         </div>
 
         <div className="flex items-center space-x-2">
-          <button className="p-1 text-gray-400 hover:text-gray-600 hover:bg-slate-100 rounded-full cursor-pointer focus-visible:outline-none focus:ring-0 focus-visible:bg-slate-100 focus-visible:text-slate-600 focus-visible:ring-1 focus:ring-slate-500">
+          <button
+            onClick={() => alert("Edit post")}
+            className="p-1 text-gray-400 hover:text-gray-600 hover:bg-slate-100 rounded-full cursor-pointer aria-keyboard-focus focus-visible:ring-offset-0 focus-visible:bg-slate-100 focus-visible:text-slate-600 focus-visible:ring-1 focus:ring-slate-500 dark:hover:bg-slate-800 dark:hover:text-slate-300 dark:focus-visible:bg-surface dark:focus-visible:text-slate-300 dark:focus-visible:ring-offset-surface"
+          >
             <PencilSquareIcon className="w-5 h-5" />
           </button>
-          <button className="p-1 text-red-600 hover:bg-red-50 rounded-full cursor-pointer focus-visible:outline-none focus:ring-0 focus-visible:bg-red-50 focus-visible:ring-1 focus-visible:ring-red-500">
+          <button
+            onClick={() => alert("Delete post")}
+            className="p-1 text-red-600 hover:bg-red-100 dark:hover:bg-red-900/40 rounded-full cursor-pointer aria-keyboard-focus focus-visible:bg-red-50 dark:focus-visible:bg-red-900/20 focus-visible:ring-offset-0 focus-visible:ring-1 focus-visible:ring-red-500 dark:focus-visible:ring-offset-surface"
+          >
             <TrashIcon className="w-5 h-5" />
           </button>
         </div>

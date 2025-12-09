@@ -35,10 +35,10 @@ export default function Sidebar() {
             <NavLink
               to={item.path}
               className={({ isActive }) =>
-                `flex select-none items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium focus:outline-none focus-visible:ring-1 focus-visible:ring-indigo-500 ${
+                `flex select-none items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium aria-keyboard-focus focus-visible:ring-1 ${
                   isActive
-                    ? "bg-indigo-100 text-indigo-600 focus-visible:ring-offset-2"
-                    : "hover:bg-indigo-50 text-slate-700 focus-visible:ring-offset-0"
+                    ? "bg-indigo-100 text-indigo-600 focus-visible:ring-offset-2 dark:bg-[#1c2431] dark:text-slate-100 focus-visible:ring-offset-surface"
+                    : "hover:bg-indigo-50 text-slate-700 focus-visible:ring-offset-0 dark:hover:bg-[#181e29] dark:text-slate-300"
                 }`
               }
               onClick={() => setMobileOpen(false)}
@@ -46,7 +46,7 @@ export default function Sidebar() {
               <item.icon className="h-5 w-5 shrink-0" />
               <span>{item.name}</span>
               {item.badge && (
-                <span className="ml-auto bg-indigo-50 text-indigo-500 text-xs font-semibold px-2 py-0.5 rounded">
+                <span className="ml-auto bg-indigo-50 dark:bg-[#1c2431] text-slate-500 dark:text-indigo-200 text-xs font-semibold px-2 py-0.5 rounded">
                   {item.badge}
                 </span>
               )}
@@ -54,7 +54,7 @@ export default function Sidebar() {
           </li>
         ))}
       </ul>
-      <div className="mt-6 pt-2 border-t border-slate-200">
+      <div className="mt-6 pt-2 border-t border-border-200">
         <ThemeToggle />
       </div>
     </nav>
@@ -63,8 +63,8 @@ export default function Sidebar() {
   return (
     <>
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col w-64 border-r border-slate-300 bg-white">
-        <div className="p-4 text-lg font-bold text-indigo-600">
+      <aside className="hidden lg:flex lg:flex-col w-64 border-r border-border-300 bg-background">
+        <div className="p-4 text-lg font-bold text-accent">
           {environmentVariable.app.name}
         </div>
         {SidebarContent}
@@ -81,7 +81,7 @@ export default function Sidebar() {
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <div className="fixed inset-0 bg-black/25" />
+            <div className="fixed inset-0 bg-black/25 dark:bg-white/20" />
           </TransitionChild>
           <div className="fixed inset-0 flex">
             <TransitionChild
@@ -92,9 +92,9 @@ export default function Sidebar() {
               leaveFrom="translate-x-0"
               leaveTo="-translate-x-full"
             >
-              <DialogPanel className="relative flex flex-col w-64 bg-white shadow-lg">
+              <DialogPanel className="relative flex flex-col w-64 bg-background shadow-lg">
                 <div className="flex items-center justify-between px-4 py-3">
-                  <h2 className="text-lg font-bold text-slate-800">
+                  <h2 className="text-lg font-bold text-slate-800 dark:text-slate-200">
                     {environmentVariable.app.name}
                   </h2>
                   <button
@@ -113,6 +113,7 @@ export default function Sidebar() {
 
       {/* Toggle Button for Mobile */}
       <button
+        type="button"
         className="lg:hidden z-10 fixed top-2 left-2 p-2 rounded-md text-slate-500 bg-slate-100 shadow hover:text-slate-700 cursor-pointer"
         onClick={() => setMobileOpen(true)}
       >
